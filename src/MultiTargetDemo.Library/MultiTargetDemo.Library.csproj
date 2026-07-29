@@ -26,6 +26,15 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Copyright>Copyright (c) 2026 Robin Singh</Copyright>
+
+    <!-- PackageProjectUrl is the "Project website" link on the package page — where a
+         human goes to read about this. RepositoryUrl is machine-readable provenance:
+         it records which repo produced this exact package, and is what nuget.org's
+         "Source repository" link and supply-chain tooling read. They point at the same
+         place here, but they answer different questions, so both are worth setting. -->
+    <PackageProjectUrl>https://github.com/irobin-dev/multitarget-demo</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/irobin-dev/multitarget-demo</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
   <!-- Production packaging hygiene. -->

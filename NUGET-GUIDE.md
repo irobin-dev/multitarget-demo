@@ -570,6 +570,10 @@ Here is the real one from this repo:
     <description>A teaching library that ships different code to ...</description>
     <copyright>Copyright (c) 2026 Robin Singh</copyright>
     <tags>multi-targeting nuget net8 net10 demo</tags>
+    <projectUrl>https://github.com/irobin-dev/multitarget-demo</projectUrl>
+    <repository type="git"
+                url="https://github.com/irobin-dev/multitarget-demo"
+                commit="9dd07ed4c60e6792a345be0da946f893461f8a8e" />
     <dependencies>
       <group targetFramework="net10.0" />
       <group targetFramework="net8.0" />
@@ -577,6 +581,16 @@ Here is the real one from this repo:
   </metadata>
 </package>
 ```
+
+**Notice the `commit` attribute — nobody typed that.** You set `RepositoryUrl`; pack read
+the current commit SHA out of git and stamped it in. That single attribute is what makes
+a published package *traceable*: given the `.nupkg`, anyone can check out the exact source
+it was built from. Combined with `Deterministic` (section 10.5), they can rebuild it and
+verify the bytes match.
+
+`projectUrl` and `repository` look redundant but answer different questions —
+`PackageProjectUrl` is "where a human reads about this", `RepositoryUrl` is
+machine-readable provenance. Set both.
 
 **Read the `<dependencies>` block carefully — it's the part people miss.** There is one
 `<group>` per TFM. Both are empty here because this library has no dependencies. If the
@@ -711,6 +725,10 @@ The readme and icon must **also be packed as files**, which is a two-step people
   <None Include="icon.png"  Pack="true" PackagePath="\" />
 </ItemGroup>
 ```
+
+Setting `RepositoryUrl` has a bonus: pack stamps the **current commit SHA** into the
+nuspec automatically, so every package is traceable back to the exact source that built
+it. Free provenance for one line of metadata.
 
 `PackageLicenseExpression` takes an [SPDX identifier](https://spdx.org/licenses/) —
 `MIT`, `Apache-2.0`, `GPL-3.0-or-later`. For a non-standard license use

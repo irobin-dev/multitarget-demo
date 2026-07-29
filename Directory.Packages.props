@@ -1,0 +1,24 @@
+<Project>
+
+  <!-- Central Package Management. Individual .csproj files declare
+       <PackageReference Include="X" /> with NO Version attribute; the version is
+       resolved here. One place to audit, one place to bump. -->
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageVersion Include="xunit" Version="2.9.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <!-- The locally-produced package the sample apps consume. Declared centrally so
+       both samples always install the exact same version. -->
+  <ItemGroup>
+    <PackageVersion Include="MultiTargetDemo.Library" Version="1.0.0" />
+  </ItemGroup>
+
+</Project>

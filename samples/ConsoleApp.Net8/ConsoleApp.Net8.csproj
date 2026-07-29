@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ConsoleApp.Net8</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       PackageReference, NOT ProjectReference.
+
+       This is the whole point of the sample. NuGet reads lib/ inside the .nupkg,
+       compares each folder's TFM against this project's net8.0, and picks the
+       best match. Swapping this for a ProjectReference would bypass that
+       selection entirely and prove nothing.
+
+       The version comes from Directory.Packages.props (central package management).
+       ══════════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <PackageReference Include="MultiTargetDemo.Library" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+# Scoped to the tests/ tree only. Settings here layer on top of the root config
+# and apply to every test project beneath this directory.
+
+[*.cs]
+
+# CA1707: "Identifiers should not contain underscores"
+#
+# That rule targets public library API, where underscores are non-idiomatic. Test
+# methods are not API — they are documentation, and the Method_Scenario_Expectation
+# convention is the clearest way to write them. Suppressed here rather than at the
+# root so the LIBRARY is still held to the naming rule.
+dotnet_diagnostic.CA1707.severity = none

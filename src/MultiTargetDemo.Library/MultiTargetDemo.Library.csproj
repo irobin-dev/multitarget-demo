@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       THE ONE LINE THAT MAKES THIS A MULTI-TARGETED PACKAGE.
+
+       Note the plural: TargetFrameworks, not TargetFramework. MSBuild builds
+       this project once per value, producing two independent assemblies. The
+       pack step then places them at lib/net8.0/ and lib/net10.0/ inside the
+       .nupkg, and NuGet picks whichever best matches the consuming project.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+  </PropertyGroup>
+
+  <!-- Package identity and metadata. -->
+  <PropertyGroup>
+    <PackageId>MultiTargetDemo.Library</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Robin Singh</Authors>
+    <Company>MultiTargetDemo</Company>
+    <Description>
+      A teaching library that ships different code to .NET 8 and .NET 10 consumers
+      from a single NuGet package.
+    </Description>
+    <PackageTags>multi-targeting;nuget;net8;net10;demo</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright (c) 2026 Robin Singh</Copyright>
+  </PropertyGroup>
+
+  <!-- Production packaging hygiene. -->
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)../../local-feed</PackageOutputPath>
+  </PropertyGroup>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       Debug symbols travel INSIDE the dll, and the source text with them.
+
+       The obvious choice — IncludeSymbols + SymbolPackageFormat=snupkg — puts
+       the pdb in a SEPARATE .snupkg alongside the .nupkg. Symbol packages are a
+       nuget.org feature: a folder feed never serves them, and `restore` never
+       fetches them. The consumer gets a dll with no pdb, so F12 on a type from
+       this package lands in decompiled IL instead of the real file.
+
+       DebugType=embedded folds the pdb into the dll itself, and EmbedAllSources
+       folds the .cs text into that pdb. Both then ride along in lib/<tfm>/ with
+       no extra package and no symbol server. F12 from the samples opens THIS
+       source, comments and all — which is the whole point of the samples.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <PropertyGroup>
+    <DebugType>embedded</DebugType>
+    <EmbedAllSources>true</EmbedAllSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       TECHNIQUE 2 — per-TFM implementation files, selected here.
+
+       EnableDefaultCompileItems is left ON, so *.cs is globbed automatically.
+       That would compile BOTH platform files into BOTH targets and collide, so
+       they are excluded wholesale and then re-included one at a time based on
+       $(TargetFramework). This property is set separately for each TFM pass.
+
+       The payoff: zero #if in the implementation files themselves.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <Compile Remove="Platform/PlatformInfo.net8.cs" />
+    <Compile Remove="Platform/PlatformInfo.net10.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <Compile Include="Platform/PlatformInfo.net8.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <Compile Include="Platform/PlatformInfo.net10.cs" />
+  </ItemGroup>
+
+</Project>

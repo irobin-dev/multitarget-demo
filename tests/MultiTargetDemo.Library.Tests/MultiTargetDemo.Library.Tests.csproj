@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The test project multi-targets to match the library. `dotnet test` then runs
+       the suite TWICE — once against lib/net8.0 and once against lib/net10.0 — so
+       per-TFM behaviour is asserted rather than assumed. -->
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Tests use a ProjectReference. The SAMPLES deliberately use a PackageReference
+       instead, because their job is to prove NuGet's asset selection works. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/MultiTargetDemo.Library/MultiTargetDemo.Library.csproj" />
+  </ItemGroup>
+
+</Project>

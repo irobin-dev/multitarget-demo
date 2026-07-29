@@ -1,0 +1,12 @@
+bin/
+obj/
+
+# Local package cache, redirected here by nuget.config.
+.nuget-packages/
+
+# The local "feed". Packages are build output, not source.
+local-feed/*.nupkg
+local-feed/*.snupkg
+
+.DS_Store
+*.user

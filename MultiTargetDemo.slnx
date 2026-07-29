@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/ConsoleApp.Net10/ConsoleApp.Net10.csproj" />
+    <Project Path="samples/ConsoleApp.Net8/ConsoleApp.Net8.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MultiTargetDemo.Library/MultiTargetDemo.Library.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MultiTargetDemo.Library.Tests/MultiTargetDemo.Library.Tests.csproj" />
+  </Folder>
+</Solution>
